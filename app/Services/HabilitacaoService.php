@@ -20,7 +20,14 @@ class HabilitacaoService
             ->where('ranqueamento_id', $ranqueamento->id)
             ->orderBy('user_id')
             ->orderBy('prioridade')
-            ->get();
+            ->get()
+            ->groupBy('user_id'); // agrupa uma vez só, em vez de varrer todas as escolhas para cada aluno
+
+        // carrega todos os scores do ranqueamento de uma vez, em vez de uma consulta por aluno
+        $scores = Score::with('hab')
+            ->where('ranqueamento_id', $ranqueamento->id)
+            ->get()
+            ->keyBy('codpes');
 
         $alunos = User::wherehas('escolhas', function (Builder $query) use ($ranqueamento) {
                 $query->where('ranqueamento_id', $ranqueamento->id);
@@ -28,11 +35,9 @@ class HabilitacaoService
             ->select(['id','codpes','name','email'])
             ->orderBy('name')
             ->get()
-            ->map(function($aluno) use($declinios, $escolhas, $ranqueamento) {
+            ->map(function($aluno) use($declinios, $escolhas, $scores, $ranqueamento) {
 
-                $score = Score::where('codpes',$aluno->codpes)
-                                ->where('ranqueamento_id',$ranqueamento->id)
-                                ->first();
+                $score = $scores->get($aluno->codpes);
                 $aluno = [
                     'id' => $aluno->id,
                     'codpes' => $aluno->codpes,
@@ -53,10 +58,10 @@ class HabilitacaoService
                     $aluno['posicao'] = $score->posicao;
                 }
 
-                $habilitacoes = $escolhas->where('user_id', $aluno['id']);
+                $habilitacoes = $escolhas->get($aluno['id'], collect())->keyBy('prioridade');
 
                 for ($prioridade = 1; $prioridade <= $ranqueamento->max; $prioridade++) {
-                    $habilitacao = $habilitacoes->where('prioridade', $prioridade)->first();
+                    $habilitacao = $habilitacoes->get($prioridade);
                     if($habilitacao) {
                         $aluno['nomhab' . $prioridade] = $habilitacao->hab->nomhab . ' - ' . $habilitacao->hab->perhab;
                     } else {
