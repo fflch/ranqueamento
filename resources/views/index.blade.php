@@ -11,6 +11,8 @@
         Escolher habilitação(ões)
       </a>
       <br><br>
+      @include('escolhas.partials.declinio')
+      <br><br>
       @include('escolhas.partials.show')
     </div>
   </div>

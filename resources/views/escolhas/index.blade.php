@@ -33,8 +33,8 @@
           <td>{{ $group['name'] }}</td>
           <td>{{ $group['email'] }}</td>
           <td>{{ $group['codpes'] }}</td>
-          <td><a href="notas/{{ $group['codpes'] }}">Notas 1</a></td>
-          <td><a href="hist/{{ $group['codpes'] }}">Notas 2</a></td>
+          <td><a href="{{ url('/notas/' . $group['codpes']) }}">Notas 1</a></td>
+          <td><a href="{{ url('/hist/' . $group['codpes']) }}">Notas 2</a></td>
           <td>{{ $group['declinou'] }}</td>
           <td>{{ number_format($group['media'], 2, ',') }}</td>
           <td>{{ $group['classificacao'] }}</td>
