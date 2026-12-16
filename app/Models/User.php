@@ -50,6 +50,16 @@ class User extends Authenticatable
         ];
     }
 
+    /**
+     * Usuários da Senha Única não têm senha (coluna null). O Laravel 12 compara a
+     * senha com o cookie "lembrar de mim" via hash_equals(), que não aceita null:
+     * cookies antigos causavam erro 500. Com string vazia a comparação funciona.
+     */
+    public function getAuthPassword()
+    {
+        return $this->password ?? '';
+    }
+
     public function declinios(): HasMany
     {
         return $this->hasMany(Declinio::class);
