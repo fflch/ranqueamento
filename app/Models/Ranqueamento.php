@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Support\Facades\Storage;
 
 class Ranqueamento extends Model
 {
@@ -28,6 +29,14 @@ class Ranqueamento extends Model
     {
         return Attribute::make(
             get: fn () => $this->tipo=='ingressantes' ? 7:1,
+        );
+    }
+
+    // marcado pelo admin na edição do ranqueamento (arquivo em storage/app, sem coluna no banco)
+    protected function exibirResultado(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => Storage::exists("exibir_resultado/{$this->id}"),
         );
     }
 

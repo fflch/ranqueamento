@@ -33,11 +33,21 @@
 
                         <div class="col-sm form-group">
                             <div class="form-check-status">
-                                <input class="form-check-status-input" type="checkbox" name="status" value="1" id="status" @if($ranqueamento->status == 1) checked @endif>
+                                <input class="form-check-status-input" type="checkbox" name="status" value="1" id="status" @if($ranqueamento->status == 1) checked @endif
+                                    onchange="document.getElementById('exibir_resultado').disabled = this.checked; if (this.checked) document.getElementById('exibir_resultado').checked = false;">
                                 <label class="form-check-status-label" for="status">
                                     Marque para tornar esse ranqueamento ativo
                                 </label>
                                 <br><small>Ao marcar esse ranqueamento como ativo, qualquer outro ranqueamento será desativado</small>
+                            </div>
+                            <div class="form-check-status mt-2">
+                                <input class="form-check-status-input" type="checkbox" name="exibir_resultado" value="1" id="exibir_resultado"
+                                    @if($ranqueamento->exibir_resultado) checked @endif
+                                    @if($ranqueamento->status == 1) disabled @endif>
+                                <label class="form-check-status-label" for="exibir_resultado">
+                                    Marque para exibir o resultado desse ranqueamento aos alunos
+                                </label>
+                                <br><small>Disponível somente quando o ranqueamento não está ativo</small>
                             </div>
                         </div>
 

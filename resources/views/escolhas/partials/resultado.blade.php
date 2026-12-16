@@ -11,6 +11,9 @@
       @endif
       <hr>
       <p><strong>Habilitação:</strong> {{ $resultado->hab->nomhab }}</p>
+      @if ($resultado->posicao)
+        <p><strong>Sua posição na habilitação:</strong> {{ $resultado->posicao }}º de {{ $resultado->hab->vagas }} vagas</p>
+      @endif
       <p><strong>Período:</strong> {{ $resultado->hab->perhab }}</p>
       <p><strong>Vagas totais:</strong> {{ $resultado->hab->vagas }}</p>
       <p><strong>Status:</strong> Contemplado(a)</p>

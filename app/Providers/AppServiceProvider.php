@@ -62,17 +62,14 @@ class AppServiceProvider extends ServiceProvider
 
         Gate::define('ver-resultado', function (User $user) {
 
-            $exibirResultados = true;      // Mudar depois para uma opção pro ADM
-        
-        if (!$exibirResultados) return false;
-
     // último ranqueamento encerrado
     $ranqueamento = Ranqueamento::where('status', 0)
         ->orderByDesc('ano')
         ->orderByDesc('id')
         ->first();
 
-    if (!$ranqueamento) return false;
+    // admin precisa ter marcado "exibir resultado" na edição do ranqueamento
+    if (!$ranqueamento || !$ranqueamento->exibir_resultado) return false;
 
     // usuário participou?
     return Score::where('user_id', $user->id)
