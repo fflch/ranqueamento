@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\Http\Request;
 use App\Models\Ranqueamento;
@@ -134,6 +135,14 @@ class RanqueamentoController extends Controller
                 }
             }
             $ranqueamento->status = 1;
+        }
+
+        // resultado só pode ser exibido se o ranqueamento não estiver ativo
+        // (guardado como arquivo em storage/app, sem coluna no banco)
+        if ($ranqueamento->status == 0 && $request->exibir_resultado == 1) {
+            Storage::put("exibir_resultado/{$ranqueamento->id}", '1');
+        } else {
+            Storage::delete("exibir_resultado/{$ranqueamento->id}");
         }
 
         $ranqueamento->ano = $request->ano;
