@@ -14,5 +14,9 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->trustProxies(at: '*');
     })
     ->withExceptions(function (Exceptions $exceptions) {
-        //
+        // Acessos diretos a /callback (ex.: robôs de busca) chegam sem os
+        // parâmetros OAuth; o senhaunica-socialite já responde com 503,
+        // então não há o que registrar no log.
+        $exceptions->dontReportWhen(fn (Throwable $e) => $e instanceof InvalidArgumentException
+            && str_contains($e->getMessage(), 'Missing OAuth verifier'));
     })->create();
